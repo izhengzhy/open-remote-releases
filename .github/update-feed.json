@@ -1,123 +1,60 @@
 [
   {
-    "tag_name": "v0.4.3",
+    "tag_name": "v0.5.0",
     "prerelease": false,
-    "body": "<!-- lang:zh -->\n## 中文\n\n这次更新改进了手机远控手势、鼠标锁定提示和性能浮层，也让 Windows 虚拟屏和远程麦克风的安装问题更容易排查。\n\n**手机远控**\n- Android 和 iOS 在前台远控时会保持亮屏。退到后台、进入画中画或结束会话后，恢复系统的自动锁屏设置。\n- 在「屏幕触控」模式下，放大画面后用单指滑动就能平移画面，长按后拖动才会移动远端对象。轻点仍是单击，未放大时可直接拖动，原生多点触控保持原有操作。\n\n**会话界面**\n- Mac 的鼠标锁定快捷键改用独立键帽显示。手机上的锁定提示缩小并在两秒后收起，仍可从「操作 → 外设 → 鼠标」解锁或恢复锁定。\n- 性能浮层保留九行指标，调淡背景，根据浮层下方画面的明暗自动切换字色。异常指标仍用红色标出，画面短暂闪动时不会频繁变色。\n\n**Windows 被控端**\n- 改进虚拟显示器的驱动和设备检测，区分驱动冲突、配置不完整、等待重启等情况，提供重新检测和修复提示。\n- 按 Windows 设备实例识别 OpenRemote 自己创建的虚拟屏。检测到其他软件的 MttVDD 时可查看「处理方法」，不会自动接管或卸载对方的驱动。\n- 远程麦克风安装时可查看下载进度。下载支持系统代理，下载和等待安装确认分开计时。网络不便时，也可在被控电脑上选择本地 VB-CABLE 驱动 ZIP，校验通过后安装。[问题 #68](https://github.com/pepedd864/open-remote/issues/68)\n\n**自建服务器**\n- 管理后台概览可查看在线用户数和在线账号列表，一个账号的多台在线设备只计一次。\n- 在「配置 → 中继策略」中可设置全员可用、仅白名单可用、除黑名单外可用或全员禁用。修改对新会话生效。[贡献 #51](https://github.com/pepedd864/open-remote/pull/51)\n\n感谢 @MiaoZeKai 的代码贡献，以及 @CN4545445 和 @limstranger 的反馈。\n\nWindows 可在应用内更新，也可退出应用后运行安装程序。安装包暂未签名，系统可能显示“未知发布者”。Android 可直接覆盖安装，保留登录与配对。iOS 提供未签名 IPA。\n<!-- /lang:zh -->\n\n---\n\n<!-- lang:en -->\n## English\n\nThis update improves mobile gestures, mouse capture notices and the performance overlay. Windows hosts also get clearer setup guidance for virtual displays and remote microphones.\n\n**Mobile sessions**\n- Android and iOS keep the screen awake during foreground sessions. The system idle timer resumes in the background, in picture-in-picture and when the session ends.\n- In Screen Touch mode, drag with one finger to pan a zoomed picture. Long-press and drag to move a remote object. Tap to click as before. Direct dragging at normal zoom and native multi-touch are unchanged.\n\n**Session controls**\n- Mac mouse capture shortcuts now show individual keycaps. The smaller mobile notice disappears after two seconds. You can still unlock or resume capture under Operations → Peripherals → Mouse.\n- The nine-row performance overlay has a lighter background and adjusts text color to the picture behind it. Warnings stay red, and brief brightness changes do not cause rapid color switching.\n\n**Windows hosts**\n- Virtual display checks now distinguish driver conflicts, incomplete setup and pending restarts, with guidance for rechecking and repairing the installation.\n- OpenRemote identifies its virtual displays by their Windows device instance. If another app owns an MttVDD device, you can open setup guidance without taking over that display or automatically uninstalling its driver.\n- Remote microphone setup shows download progress, uses the system proxy and allows separate time for downloading and confirming installation. You can also select a local VB-CABLE driver ZIP on the host. OpenRemote verifies it before installation. [Issue #68](https://github.com/pepedd864/open-remote/issues/68)\n\n**Self-hosted servers**\n- The admin dashboard counts each online account once across devices. Select the count to see the online account list.\n- Administrators can allow relaying for everyone, only listed accounts, everyone except listed accounts or nobody. Changes apply to new sessions. [PR #51](https://github.com/pepedd864/open-remote/pull/51)\n\nThanks to @MiaoZeKai for contributing code and to @CN4545445 and @limstranger for reporting issues.\n\nOn Windows, use the in-app updater or exit the app and run the installer. The installer is unsigned and may show an unknown publisher warning. Android updates retain sign-in and pairing data. The iOS IPA is unsigned.\n<!-- /lang:en -->\n\n[对应源码 v0.4.3](https://github.com/pepedd864/open-remote/tree/v0.4.3) · `9e2579fb7267b97f24888fa87546706dc17321f3`",
+    "body": "<!-- lang:zh -->\n## 中文\n\n本版重点：提升弱网串流稳定性与恢复速度、降低高分辨率远控开销，手机和平板默认启用原生渲染并解锁 iOS 120Hz 高刷，新增编解码与显示能力自检、实验性 5K–8K 串流、Mac 局域网无人值守，以及按设备独立的本机确认开关。\n\n**串流性能与码率**\n- 改进弱网下的拥塞控制、丢包恢复与反馈抗抖动机制，减少高丢包和延迟突增引起的画面冻结；网络恢复后，直连会话可根据当前带宽直接切回此前稳定的分辨率和帧率。\n- 原画面达到或高于 1080p 时，自动降档最低保留 1080p，不再模糊至 720p；手动选择的分辨率保持固定。\n- 支持通过滑杆或直接输入设定视频码率上限（0.3–500 Mbps，实际可选上限取决于被控端），并修复自动码率模式下误报“手动限速”的问题。\n- 优化 Windows 主控端的收包内存复用与高分辨率备用纹理刷新，减少重复复制与后台日志轮询，降低高负载远控时的 CPU 与系统开销。\n\n**正常与弱网性能实测**\n\n| 场景 | 指标 | 优化前 | 优化后 |\n| --- | --- | ---: | ---: |\n| 正常网络（2K 60 FPS） | 高动态帧率 / 静态画质 | 59.7 FPS / 45.0 dB | **58.5 FPS / 44.8 dB**（0 次长卡顿） |\n| 正常网络（目标 4K 120 FPS） | Windows 主控 CPU 占用 | 96.9% | **85.7%**（降 11.5%） |\n| 弱网（2K 60 FPS） | 画面分辨率 | 最低降至 720p | **保持 1080p–2K** |\n| 弱网（2K 60 FPS） | 高动态帧率 / 最长停顿 | 两轮均未送出完整新帧 / 约 20 秒 | **19.2 FPS / 1.45 秒** |\n| 弱网（2K 60 FPS） | 轻动态平均帧率 | 12.8 FPS | **38.0 FPS** |\n| 弱网（2K 60 FPS） | 静态画质（PSNR / SSIM） | 20.9 dB / 0.52 | **28.3 dB / 0.85** |\n| 弱网恢复（解除后 15 秒） | 平均帧率 / >100 ms 卡顿 | 38.8 FPS / 3 次 | **54.1 FPS / 0 次** |\n\nWindows 主控、Mac 被控，H.265 直连。各项优化分别对照两轮。2K 使用自动画质，弱网为双向各 10% 丢包、40 毫秒附加延迟。4K 码率上限为 80 Mbps，CPU 占用以单个逻辑核心为 100%。表中帧率为实际显示的新帧，停顿取最长值，卡顿次数为两轮合计。实际表现因设备和网络而异。\n\n**手机与平板**\n- Android（`SurfaceView` 直出）与 iPhone / iPad（零拷贝 `Metal`）单屏远控默认启用原生渲染，并解锁 iOS 120Hz ProMotion 高刷支持，改善高刷新率下的画面流畅度与缩放体验；异常时自动回退至「兼容显示」并支持重试。\n- 性能浮层同时显示画面帧率与屏幕刷新率（FPS / Hz）；优化刘海屏、挖孔屏和圆角屏上的全屏缩放、工具栏避让与虚拟按键布局。\n- 手机横屏远控时打开文件传输自动切换为竖屏，返回后恢复横屏；进入文件传输或切到后台时自动暂停音画（画中画除外），消除切屏触发的卡顿误报。\n- 修复 iOS 返回前台后局域网连接可能无法恢复的问题，过滤虚拟网卡路由波动引起的误重连。\n\n**画面与显示**\n- 设置页与会话内新增「编解码与显示能力」自检，展示「被控端屏幕 → 编码 → 主控端解码 → 本机显示」链路状态；真彩 4:4:4 或 HDR10 不可用时，可查看限制环节、处理建议与硬件支持列表，并扩展了 Windows 编码与移动端原生 HDR10 渲染路径（实际可用性取决于两端硬件和系统支持）。\n- 记住会话编码格式偏好；Android、Windows 和 macOS 主控端支持在会话控制菜单的「本机解码」中随时切换硬件解码与软件解码。\n- 单屏 H.265 SDR 会话新增实验性 5K、6K、8K 分辨率选项；Windows 被控端预先检测编码能力并标明不可用原因，切换失败自动回退（实际分辨率和帧率取决于两端硬件与网络）。\n- Windows 多显卡电脑可在「虚拟屏显卡」中指定创建虚拟屏使用的核显或独显，所选显卡离线时自动回退默认，下次创建虚拟屏生效。\n\n**Mac 被控端**\n- macOS 13 及以上可在「局域网配对」中启用「局域网无人值守」。配合「设置 → 通用 → 开机自启动」，登录 Mac 后可自动待连并避免反复弹出钥匙串授权窗口，保留原有配对记录。首次启用需管理员授权，开机阶段的 FileVault 解锁仍需本机完成。\n- 系统声音与屏幕采集分离，声音启动失败或中断时不阻塞远程画面；后台自动重试并在中断和恢复时通知主控端，无需断开重连。\n- 改进已配对 Mac 锁屏后熄屏、亮屏时的采集恢复，延长局域网短时媒体中断的容错时间，减少意外断连；Mac 设备的独立开机按钮改名为「远程唤醒」。\n\n**访问授权与日志**\n- 桌面被控端新增「设置 → 安全 → 被控前需要本机确认」，每台电脑独立配置，统一适用于桌面、文件、终端、关机、重启、端口映射和局域网应用列表。开启后，同账号接管须经被控端同意，拒绝、取消或超时均保留原连接。\n- 精简桌面与移动端连接失败页，统一通过「分享日志」导出脱敏日志；「复制连接诊断」改为仅在开启会话诊断时显示。\n\n自建服务器：请先升级信令服务，再升级客户端。同账号接管确认与新版授权依赖新版信令。\n\n本机确认变更：「被控前需要本机确认」默认关闭，升级后不会自动沿用早期版本的逐次确认设置。开启远程协助后，有效验证码或固定密码默认可直接授权（免验证码申请仍需本机确认），请仅向信任人员提供协助凭据。\n\nWindows 从旧版升级：可以在应用内更新，也可以先退出应用，再下载 `open-remote-windows-x64-setup.exe` 运行一次。安装包暂未签名，Windows 会显示“未知发布者”，请只从本页下载。\n\nAndroid 从旧版升级：直接覆盖安装，登录和配对都会保留。iOS 提供未签名 IPA。\n<!-- /lang:zh -->\n\n---\n\n<!-- lang:en -->\n## English\n\nHighlights: improved weak-network streaming resilience and faster recovery, lower high-resolution overhead on Windows, native mobile rendering by default with iOS 120Hz ProMotion support, end-to-end codec and display diagnostics, experimental 5K–8K streaming, unattended LAN access on macOS, and per-host local access approval.\n\n**Streaming Performance & Bitrate**\n- Improved congestion control, packet-loss recovery, and jitter handling to reduce freezes under heavy loss and latency spikes. Once bandwidth recovers, direct sessions can return directly to a previously stable resolution and frame rate.\n- Sources at or above 1080p retain at least 1080p during automatic downscaling instead of dropping to 720p. Manually selected resolutions remain fixed.\n- Set a video bitrate cap with a slider or numeric input (0.3–500 Mbps, subject to the host limit), and fixed false manual-cap warnings in automatic bitrate mode.\n- Improved packet buffer reuse and on-demand backup texture updates on Windows viewers, reducing redundant copies, background log polling, and CPU overhead during high-load sessions.\n\n**Normal & Weak-Network Benchmarks**\n\n| Scenario | Metric | Before | After |\n| --- | --- | ---: | ---: |\n| Normal network (2K 60 FPS) | High-motion FPS / static quality | 59.7 FPS / 45.0 dB | **58.5 FPS / 44.8 dB** (0 long stalls) |\n| Normal network (4K 120 FPS target) | Windows viewer CPU usage | 96.9% | **85.7%** (-11.5%) |\n| Weak network (2K 60 FPS) | Stream resolution | Dropped to 720p | **Stays 1080p–2K** |\n| Weak network (2K 60 FPS) | High-motion FPS / longest freeze | No complete new frames in either run / ~20 s | **19.2 FPS / 1.45 s** |\n| Weak network (2K 60 FPS) | Light-motion average FPS | 12.8 FPS | **38.0 FPS** |\n| Weak network (2K 60 FPS) | Static quality (PSNR / SSIM) | 20.9 dB / 0.52 | **28.3 dB / 0.85** |\n| Recovery (first 15 s after loss ends) | Average FPS / >100 ms stalls | 38.8 FPS / 3 stalls | **54.1 FPS / 0 stalls** |\n\nWindows viewer and Mac host over direct H.265, two paired runs per optimization. The 2K tests used automatic quality with 10% packet loss and 40 ms of added delay in each direction under impairment. The 4K bitrate cap was 80 Mbps. CPU usage is relative to one logical core. Frame rates count distinct displayed frames. Freeze duration is the maximum and stall counts are totals across both runs. Results vary by hardware and network.\n\n**Phones & Tablets**\n- Single-display sessions now use native rendering by default via Android `SurfaceView` and iOS/iPadOS zero-copy `Metal`, unlocking 120Hz ProMotion on iOS for smoother high-refresh playback and zoom. Automatic fallback to **Compatibility display** and one-tap retry are available if issues occur.\n- The performance overlay shows both stream FPS and display refresh rate (Hz). Improved fullscreen scaling, cutout avoidance, toolbar placement, and virtual keys on modern screens.\n- Opening file transfer during a landscape phone session switches to portrait and restores landscape on return. Audio and video pause during file transfer or in the background (except in picture-in-picture), eliminating false stall notices.\n- Fixed LAN reconnection after returning to the foreground on iOS, and reduced unnecessary reconnects caused by virtual network adapter changes.\n\n**Video & Displays**\n- Added **Codec & display capabilities** self-checks in Settings and active sessions showing the full chain from remote display and encoder to local decoder and display. When 4:4:4 or HDR10 is unavailable, view specific limitations, suggested fixes, and a hardware support list. Expanded Windows encoding and native mobile HDR10 rendering paths (availability depends on hardware and OS support on both devices).\n- Sessions remember your preferred codec. Android, Windows, and macOS viewers can switch between hardware and software decoding under **Local decoding** in the session menu.\n- Added experimental 5K, 6K, and 8K options for single-display H.265 SDR sessions. Windows hosts probe encoder capabilities ahead of time, explain unavailable tiers, and roll back automatically on failure (actual resolution and frame rate depend on hardware and bandwidth).\n- Multi-GPU Windows hosts can select an integrated or discrete GPU under **Virtual display GPU**, with automatic fallback if offline; applies on the next virtual display creation.\n\n**Mac Hosts**\n- Added optional **Unattended LAN access** under **LAN Pairing** on macOS 13 and later. Paired with **Settings → General → Launch at login**, Macs become ready automatically after sign-in without repeated keychain prompts while keeping existing pairings. Initial setup requires administrator approval, and FileVault boot unlock still requires local input.\n- Decoupled system audio from screen capture so audio failures no longer block video. Audio retries automatically in the background and notifies the viewer upon interruption and recovery without reconnecting.\n- Improved capture recovery when a paired Mac display turns off and wakes while locked, and improved continuity during brief LAN media interruptions. Renamed the standalone Mac power action to **Wake device**.\n\n**Access Approval & Logs**\n- Added **Settings → Security → Ask before allowing remote access** on desktop hosts. Configured per computer, it covers desktop, file, and terminal sessions, shutdown, restart, port mappings, and LAN app lists. When enabled, same-account takeover requires host confirmation; declined, canceled, or expired requests leave the current session connected.\n- Simplified desktop and mobile connection failure views and unified sanitized log export via **Share logs**. **Copy connection diagnostics** is now shown only when session diagnostics are enabled.\n\nSelf-hosted servers: upgrade the signaling server before updating clients. Same-account takeover approval and updated host authorization require the new signaling protocol.\n\nLocal approval defaults: **Ask before allowing remote access** is off by default, and earlier per-session approval settings do not carry over. When remote assistance is enabled, a valid code or fixed password grants direct access by default (code-free requests still require local approval). Share credentials only with people you trust.\n\nUpgrading Windows: update in-app, or exit the app and run `open-remote-windows-x64-setup.exe`. The installer is unsigned and may show an unknown publisher warning—download only from this page.\n\nUpgrading Android: install directly over the existing app to preserve sign-in and pairings. The iOS IPA is unsigned.\n<!-- /lang:en -->\n\n---\n\n完整变更 / Full Changelog：[v0.4.3...v0.5.0](https://github.com/pepedd864/open-remote/compare/v0.4.3...v0.5.0)\n\n[对应源码 v0.5.0](https://github.com/pepedd864/open-remote/tree/v0.5.0) · `4b394bc8e6c8139532f89d4d26c330da623aadf3`",
     "assets": [
       {
         "name": "SHA256SUMS.txt",
-        "sha256": "0e58aac89ec68aa167fa474e5021c557a903433ce5147422a1b54b0152e51a00"
+        "sha256": "5a58cd8b011be9d2534a471ce4a3ac6790ffa89662ca1dca5a473bbf0e6f778f"
       },
       {
         "name": "SOURCE_COMMIT.txt",
-        "sha256": "47d4744ddbdb7ee06de18021f5061faec52a4ac24033f26f940bdb90dd8568b4"
+        "sha256": "2e8ef3ba2085552eefe5444e0aaabf2f2e05a8983b7225925b46f9876b4e0240"
       },
       {
         "name": "open-remote-android.apk",
-        "sha256": "91184417f2c82148853bae5c99640d57a59a97092418f12b38412834f9685c46"
+        "sha256": "a8e91fc473dc2b8897c8ceceed118b87b845f5514978490a42ffe406b81646f6"
       },
       {
         "name": "open-remote-ffmpeg-source.zip",
-        "sha256": "a7c2415007f7a9389ba53fca41f63c42fb5bbd7ba79014311015c6e36110744a"
+        "sha256": "b3c4e8bb9fad0a12308c4f59bbb5e37e4df5f6cc98f654f17e8b3e2f96aa6c02"
       },
       {
         "name": "open-remote-ios.ipa",
-        "sha256": "6a87aa8b47efd38005df3ec07b8d5ecf183efe676c6686b541f84098cb0332f3"
+        "sha256": "ff66d6d299f94f3f6a46e1259571acd92dd85d6f651ca07269403c554b28df68"
       },
       {
         "name": "open-remote-linux-x64.deb",
-        "sha256": "8c326c25ad588cfd2b79b0429b4fdaa5807bb7b402bdeb6c15fdf93dcf559633"
+        "sha256": "165f10bc75cc0eff1f7b91ee27a33407b9e768e2ee1e2b947ba54b44e659fdd2"
       },
       {
         "name": "open-remote-macos-arm64.dmg",
-        "sha256": "00151f4ea9740859f0ee314d877421b92cf85e8170730d9fbe3f9ed87fdaf830"
+        "sha256": "fa71fa6fa4d272a8a0f486396e297376d7e341a9a1673ded2bdf181e8800fdeb"
       },
       {
         "name": "open-remote-macos-arm64.zip",
-        "sha256": "580f1deaa64dbc205e20bda9ffa672098a290c5c8ccd11114eb234edd9047e09"
+        "sha256": "b58e691871d00c122d9d08b7acdf9d6624297a9320f89306d9f6c12f7e5367b7"
       },
       {
         "name": "open-remote-server-linux-amd64.tar.gz",
-        "sha256": "08187c90a9c894573bf86e2b71b3d5aebcf5af21d3f83168465789e230ed4bf6"
+        "sha256": "9953a3c1eb76f60aa6bb4dcb4d58636be0254b1ac126af2b60239a933dc39245"
       },
       {
         "name": "open-remote-server-linux-arm64.tar.gz",
-        "sha256": "388a15773ff2c5f6738f9a71a7fcad8299f1684832a04df3329a7786261ad094"
+        "sha256": "ac63420a8ec33d6ff296b888870da777f11b3ecad83bbbb731609d4d4262cc41"
       },
       {
         "name": "open-remote-web.tar.gz",
-        "sha256": "d8ea8371e833e527f5d4e3cfd16c6e1b6bb999c1ebb9adfc8fd87bbf3160791e"
+        "sha256": "a35a5312c7f532f49ae3429311c44091c148e0056c2dba48cfa64dc56ea837a5"
       },
       {
         "name": "open-remote-windows-x64-setup.exe",
-        "sha256": "55f4647291da4fbc008639d4087cb5cd0aa6f730a69014e8af3d910c5ad0c746"
+        "sha256": "11ca6f7d0330627df0c7ba7a1ba08d7c028ea827c421edf0d0d2e76a5a62e533"
       },
       {
         "name": "open-remote-windows-x64.zip",
-        "sha256": "9a4c528958678ea413af1fac981fd79b0ca375464afdb8e49299ff6223c45ae8"
-      }
-    ]
-  },
-  {
-    "tag_name": "v0.4.1",
-    "prerelease": false,
-    "body": "<!-- lang:zh -->\n## 中文\n\n本版重点：修复 macOS 锁屏连接与防窥结束后键鼠失效、Windows 直连超时误判，改进「原始大小」滚动条体验，加强 Windows 系统助手权限校验，并完善自建服务器管理后台。\n\n**macOS**\n- 修复被控 Mac 锁屏后连接一直停在「正在连接中」的问题：锁屏时照常传输画面，手动输入密码或自动解锁后画面自动恢复。\n- 修复关闭防窥屏或远控会话结束后，被控 Mac 本机键鼠输入无法恢复的问题（[open-remote-releases#10](https://github.com/pepedd864/open-remote-releases/issues/10)）。\n\n**连接与 Windows**\n- 修复直连已经建立、但 Windows 正在创建虚拟屏时被误判为「无法建立直连」的问题：网络接通后立即上报连接状态，并显示「已连接，正在准备远程画面…」。\n- 虚拟屏准备与视频编码器启动改为分开计时，虚拟屏创建超时时会给出明确提示；优化无显示器 Windows 接入闲置虚拟屏的流程。\n- 加强 Windows 系统助手的按会话权限隔离：系统服务独立核验远程观看、控制与安全解锁授权，支持长连接授权续期并在会话结束后收回权限；细分启动未就绪、通信失败和版本不兼容提示，避免重复弹窗。应用与系统助手需配套更新。\n\n**画面**\n- 改进「原始大小」模式：按当前串流解码像素与本机物理像素 1:1 显示；画面超出窗口时提供横纵滚动条并适配浅色/深色主题，取消鼠标贴边自动平移，拖动滚动条不会把操作传到远端。\n\n**自建服务器与管理后台**\n- 支持管理后台可选两步验证：默认仍强制要求两步验证，自建服务器可设置 `ADMIN_REQUIRE_2FA=false`（`-admin-require-2fa=false`）允许未开启两步验证的管理员凭密码进入后台，已开启的仍需验证（[open-remote#5](https://github.com/pepedd864/open-remote/issues/5)）。\n- 支持关闭公开注册与邀请建号：管理员可在 `/admin` →「配置」关闭新用户注册（[open-remote#48](https://github.com/pepedd864/open-remote/issues/48)），在「账号」页通过邮箱邀请新用户、重发或撤销邀请，并支持永久删除普通账号，需要配置 SMTP（[open-remote#49](https://github.com/pepedd864/open-remote/issues/49)）。\n- 管理后台新增在线客户端版本分布统计，账号和设备列表支持搜索、筛选、排序与分页。\n\n感谢 @unclecat1994、@aa854570144 和 @fcwys 的问题反馈与功能建议。\n\nWindows 从旧版升级：可以在应用内更新，也可以先退出应用，再下载 `open-remote-windows-x64-setup.exe` 运行一次。安装包暂未签名，Windows 会显示“未知发布者”，请只从本页下载。\n\nAndroid 从旧版升级：直接覆盖安装，登录和配对都会保留。\n<!-- /lang:zh -->\n\n---\n\n<!-- lang:en -->\n## English\n\nHighlights: fixes for macOS lock-screen connections and post-privacy input recovery, fixes for false direct-connection timeouts on Windows, improved Actual Size scrollbars, hardened Windows system helper authorization, and an upgraded self-hosted admin console.\n\n**macOS**\n- Fixed connections to locked Mac hosts getting stuck on \"Connecting\": lock-screen video now streams immediately and recovers automatically after manual or automatic unlock.\n- Fixed local keyboard and mouse input failing to restore on Mac hosts after turning off privacy mode or ending a session ([open-remote-releases#10](https://github.com/pepedd864/open-remote-releases/issues/10)).\n\n**Connectivity & Windows**\n- Fixed false \"Unable to establish direct connection\" timeouts when a direct transport was already up while Windows was still creating a virtual display: transport connectivity is reported immediately and the UI now shows \"Connected, preparing remote display…\".\n- Separated virtual display setup and video encoder startup timeouts with clearer error messages, and improved attaching idle virtual displays on headless Windows hosts.\n- Hardened per-session authorization in the Windows system helper: the service independently verifies view, control, and unlock leases, renews long-running leases, revokes privileges on session end, and distinguishes startup, communication, and version errors without duplicate popups. Update the app and system helper together.\n\n**Display**\n- Improved Actual Size mode to map decoded stream pixels 1:1 to local physical pixels, added theme-aware horizontal and vertical scrollbars when overflowing, removed edge-hover auto-panning, and kept scrollbar drags local.\n\n**Self-Hosted Server & Admin Console**\n- Added optional admin console 2FA: required by default, or set `ADMIN_REQUIRE_2FA=false` (`-admin-require-2fa=false`) so admins without 2FA enabled can sign in with password only; admins with 2FA enabled still verify ([open-remote#5](https://github.com/pepedd864/open-remote/issues/5)).\n- Added configurable public registration and email invitations: toggle public registration in `/admin` → Configuration ([open-remote#48](https://github.com/pepedd864/open-remote/issues/48)), invite users by email, resend or revoke pending invitations, and permanently delete non-admin accounts (requires SMTP) ([open-remote#49](https://github.com/pepedd864/open-remote/issues/49)).\n- Added online client version breakdown plus search, filtering, sorting, and pagination for accounts and devices in `/admin`.\n\nThanks to @unclecat1994, @aa854570144, and @fcwys for the bug reports and feature requests.\n\nUpgrading Windows: update in-app, or exit the app and run `open-remote-windows-x64-setup.exe`. The installer is currently unsigned—download only from this page.\n\nUpgrading Android: install directly over the existing app to preserve accounts and pairings.\n<!-- /lang:en -->\n\n---\n\n完整变更 / Full Changelog：[v0.4.0...v0.4.1](https://github.com/pepedd864/open-remote/compare/v0.4.0...v0.4.1)\n\n[对应源码 / Source v0.4.1](https://github.com/pepedd864/open-remote/tree/v0.4.1) · `85c3408d6f169619c3820b6d30633305767b6acd`\n",
-    "assets": [
-      {
-        "name": "SHA256SUMS.txt",
-        "sha256": "95b4fb93b2bb83942ba4faca911708e0a6619e7b56156bb3672c9ec98a68da48"
-      },
-      {
-        "name": "SOURCE_COMMIT.txt",
-        "sha256": "c48662b2413bbf2bf3580f94857c84df34606c04494cd5c7c817e6029e4a09bf"
-      },
-      {
-        "name": "open-remote-android-preview.apk",
-        "sha256": "0ca4a9241e320cedd23b36ca4c8512cd57db26258f00a16aa05ddd17391b3a10"
-      },
-      {
-        "name": "open-remote-android.apk",
-        "sha256": "0ca4a9241e320cedd23b36ca4c8512cd57db26258f00a16aa05ddd17391b3a10"
-      },
-      {
-        "name": "open-remote-ffmpeg-source.zip",
-        "sha256": "d20d7229c1a3fe972084718b48930824279022c1937122f5538eb2021b026fab"
-      },
-      {
-        "name": "open-remote-ios.ipa",
-        "sha256": "267e00b0449f07b727af507d67000e53ea7c00b5afc5a2db2c039ecafdbd0f3f"
-      },
-      {
-        "name": "open-remote-linux-x64.deb",
-        "sha256": "a39957a72ae62a7b289e1183a9eb01bcf8d8aaf42ffe097565376df8729b4cae"
-      },
-      {
-        "name": "open-remote-macos-arm64.dmg",
-        "sha256": "e19fc7df2a5f2306f88bb09bde978062522448448bdcf0c229787ce2f97ab7e1"
-      },
-      {
-        "name": "open-remote-macos-arm64.zip",
-        "sha256": "0e278289721a5086ea75156ce5c6b965d75f00b2f1d46c66c1ef390b387fa1d2"
-      },
-      {
-        "name": "open-remote-server-linux-amd64.tar.gz",
-        "sha256": "1f66a69296fdd83e470cf48ef26e2813eb0bd7abdba47fb32033366026d7fd01"
-      },
-      {
-        "name": "open-remote-server-linux-arm64.tar.gz",
-        "sha256": "0e087707995a0051f5eb96a6f4ebf6e6c49c0114ab940458dc564b67e58d8ab3"
-      },
-      {
-        "name": "open-remote-web.tar.gz",
-        "sha256": "f6d2f48919938d2782239bd6e122d2418e7dd7470e06cd0e2afe93f1a72dbc1a"
-      },
-      {
-        "name": "open-remote-windows-x64-setup.exe",
-        "sha256": "82b37a2f182dbadef104be74f19707bb20c0e13fdc7118fdbfbd8ec34a9923b0"
-      },
-      {
-        "name": "open-remote-windows-x64.zip",
-        "sha256": "8bb1c22d8deaa1648eb1a470e39297fd2ce5e32766d99464c5cb7cfc04a2c384"
+        "sha256": "32b0c0adaef1c3a03563a358245325e537518eada51e00a0cc809dbcac4688bb"
       }
     ]
   }
