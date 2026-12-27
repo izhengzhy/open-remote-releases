@@ -37,5 +37,20 @@ for component in "$app"/Contents/Frameworks/*.framework "$app"/Contents/Framewor
 done
 sign "$app/Contents/MacOS/open-remote"
 sign "$app/Contents/MacOS/org.openremote.app.awdl"
+# Starting with build 125 the unsigned app carries the helper as a compressed
+# resource. Sign it with its own service identifier before sealing the app.
+build=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Contents/Info.plist")
+[[ "$build" =~ ^[0-9]+$ ]]
+payload="$app/Contents/Resources/openremote-pairing.gz"
+helper="$app/Contents/MacOS/openremote-pairing"
+if (( build >= 125 )) || [[ -f "$payload" ]]; then
+  [[ -f "$payload" && ! -L "$payload" && ! -e "$helper" && ! -L "$helper" ]]
+  /usr/bin/gzip -dc "$payload" > "$helper"
+  chmod 755 "$helper"
+  /usr/bin/lipo "$helper" -verify_arch arm64
+  rm "$payload"
+  sign --identifier "$bundle.pairing" --options runtime "$helper"
+  codesign --verify --strict --test-requirement="=identifier \"$bundle.pairing\" and certificate leaf = H\"$cert\"" "$helper"
+fi
 sign --requirements "=designated => $requirement" --entitlements source/apps/openremote/macos/Runner/Release.entitlements "$app"
 codesign --verify --deep --strict --test-requirement="=$requirement" "$app"
