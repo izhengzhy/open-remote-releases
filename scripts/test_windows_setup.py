@@ -12,6 +12,7 @@ class WindowsSetup(unittest.TestCase):
     def test_scope(self):
         setup = dict(line.split("=", 1) for line in SECTIONS["Setup"].splitlines() if "=" in line)
         self.assertEqual(setup["AppId"], "org.openremote.app")
+        self.assertEqual(setup["MinVersion"], "10.0")
         self.assertEqual(setup["PrivilegesRequired"], "admin")
         self.assertEqual(setup["PrivilegesRequiredOverridesAllowed"], "commandline")
         self.assertEqual(setup["DefaultDirName"], r"{autopf}\OpenRemote")
