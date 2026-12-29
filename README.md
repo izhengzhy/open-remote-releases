@@ -49,7 +49,7 @@
 - **High-quality remote desktop**: native capture and hardware codecs (H.264 / H.265 / AV1) with True Colour 4:4:4, HDR10, experimental 5K–8K (H.265 SDR), multi-monitor support, virtual displays, system audio, 360° relative mouse mode and codec/display capability self-checks.
 - **Mobile & tablet control**: native mobile rendering with high-refresh-rate display support, direct touch (including native 10-finger multi-touch on Windows hosts), trackpad pointer, custom virtual keys and game controllers for Windows hosts.
 - **File transfer, terminal & tools**: peer-to-peer file transfer, persistent remote terminal sessions, port mapping, wireless second display and remote assistance.
-- **LAN, overlay & self-hosting**: pair directly on a LAN or overlay network without an account; per-host **Ask before allowing remote access** toggle and optional macOS unattended LAN access.
+- **LAN, overlay & self-hosting**: pair directly on a LAN or overlay network without an account. Macs request unattended LAN access by default. You can still set **Ask before allowing remote access** separately on each computer.
 - **Direct connection first**: encrypted WebRTC peer-to-peer whenever possible, falling back automatically to your self-hosted relay when needed.
 
 ## Download
@@ -79,6 +79,145 @@ Click a link below to download the latest version. If GitHub is slow in mainland
 [cn-android]: https://cnb.cool/openremote-app/open-remote-release/-/releases/latest/download/open-remote-android.apk
 [cn-ios]: https://cnb.cool/openremote-app/open-remote-release/-/releases/latest/download/open-remote-ios.ipa
 
+<!-- openremote-performance -->
+
+## Remote desktop performance
+
+Mac viewer · Windows host · 2560 × 1440 · 60 FPS target · 20 seconds of motion per run
+
+One run per product and condition on the same two computers, recorded in separate sessions on December 28–29, 2026. Bitrates, network paths and frame rate settings varied by product. Bold values identify OpenRemote. A dash indicates a value excluded from the comparison.
+
+<details open>
+<summary><strong>Heavy loss</strong> · 10% packet loss each way · 80 ms added RTT · OpenRemote 0.5.1 candidate</summary>
+
+| Metric | OpenRemote | UU Remote | Moonlight | RustDesk |
+|:---|---:|---:|---:|---:|
+| Displayed FPS ↑ | **57.80** | 56.90 | 50.25 | 10.30 |
+| Gaps over 100 ms ↓ | **1** | 0 | 26 | 51 |
+| Longest gap (ms) ↓ | **127** | 88 | 241 | 1318 |
+| Time in long gaps (s) ↓ | **0.13** | 0.00 | 3.82 | 14.23 |
+| Click feedback (hits / attempts) | **20/20** | 20/20 | 20/20 | 3/15 |
+| Click latency P95 (ms) ↓ | **144** | 210 | 230 | — |
+| Still image SSIM ↑ | **0.9939** | 0.9955 | 0.9190 | 0.8290 |
+| Receive rate (Mbps) | **10.76** | 32.49 | 49.35 | 0.55 |
+
+<details>
+<summary>More metrics · Median click latency, image quality and CPU · FPS after recovery</summary>
+
+| Metric | OpenRemote | UU Remote | Moonlight | RustDesk |
+|:---|---:|---:|---:|---:|
+| Click latency P50 (ms) ↓ | **124** | 132 | 140 | — |
+| Still image PSNR-Y (dB) ↑ | **46.03** | 47.31 | 32.99 | 28.16 |
+| Mac viewer CPU (%) | **2.41** | 3.23 | 2.82 | 1.74 |
+| Windows host CPU (%) | **1.85** | 4.29 | 2.01 | 0.51 |
+| FPS after recovery ↑ | **59.45** | 56.45 | 59.75 | 28.15 |
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>Limited bandwidth</strong> · 5 Mbps Windows uplink · OpenRemote 0.5.1 candidate</summary>
+
+| Metric | OpenRemote | UU Remote | Moonlight | RustDesk |
+|:---|---:|---:|---:|---:|
+| Displayed FPS ↑ | **51.50** | — | 0.05 | 26.85 |
+| Gaps over 100 ms ↓ | **4** | — | 1 | 31 |
+| Longest gap (ms) ↓ | **140** | — | 19992 | 285 |
+| Time in long gaps (s) ↓ | **0.48** | — | 19.99 | 5.03 |
+| Click feedback (hits / attempts) | **20/20** | — | 0/20 | 7/20 |
+| Click latency P95 (ms) ↓ | **160** | — | — | — |
+| Still image SSIM ↑ | **0.9611** | — | — | 0.9704 |
+| Receive rate (Mbps) | **4.16** | — | 4.90 | 3.15 |
+
+UU Remote switched away from the LAN and exceeded the link cap, so its results are omitted. Only one new frame was detected for Moonlight in this run. This isolated result needs confirmation.
+
+<details>
+<summary>More metrics · Median click latency, image quality and CPU · FPS after recovery</summary>
+
+| Metric | OpenRemote | UU Remote | Moonlight | RustDesk |
+|:---|---:|---:|---:|---:|
+| Click latency P50 (ms) ↓ | **75** | — | — | — |
+| Still image PSNR-Y (dB) ↑ | **37.17** | — | — | 33.50 |
+| Mac viewer CPU (%) | **2.16** | — | 0.61 | 3.04 |
+| Windows host CPU (%) | **2.17** | — | 2.04 | 0.70 |
+| FPS after recovery ↑ | **58.45** | — | 59.45 | 27.60 |
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>Normal network</strong> · Direct LAN · no added impairment · OpenRemote 0.5.0</summary>
+
+| Metric | OpenRemote | UU Remote | Moonlight | RustDesk |
+|:---|---:|---:|---:|---:|
+| Displayed FPS ↑ | **57.70** | 56.55 | 59.60 | 29.55 |
+| Gaps over 100 ms ↓ | **0** | 0 | 0 | 0 |
+| Longest gap (ms) ↓ | **74** | 99 | 58 | 59 |
+| Time in long gaps (s) ↓ | **0.00** | 0.00 | 0.00 | 0.00 |
+| Click feedback (hits / attempts) | **20/20** | 20/20 | 20/20 | 7/20 |
+| Click latency P95 (ms) ↓ | **67** | 56 | 74 | — |
+| Still image SSIM ↑ | **0.9949** | 0.9963 | 0.9959 | 0.9746 |
+| Receive rate (Mbps) | **28.69** | 32.73 | 45.53 | 3.22 |
+
+<details>
+<summary>More metrics · Median click latency, image quality and CPU</summary>
+
+| Metric | OpenRemote | UU Remote | Moonlight | RustDesk |
+|:---|---:|---:|---:|---:|
+| Click latency P50 (ms) ↓ | **53** | 44 | 57 | — |
+| Still image PSNR-Y (dB) ↑ | **47.16** | 48.36 | 47.99 | 33.66 |
+| Mac viewer CPU (%) | **3.48** | 2.97 | 3.14 | 3.28 |
+| Windows host CPU (%) | **3.61** | 3.62 | 1.99 | 0.68 |
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>Light loss</strong> · 3% packet loss each way · no added delay · OpenRemote 0.5.0</summary>
+
+| Metric | OpenRemote | UU Remote | Moonlight | RustDesk |
+|:---|---:|---:|---:|---:|
+| Displayed FPS ↑ | **51.00** | 56.55 | 59.35 | 28.55 |
+| Gaps over 100 ms ↓ | **9** | 0 | 0 | 1 |
+| Longest gap (ms) ↓ | **126** | 92 | 50 | 109 |
+| Time in long gaps (s) ↓ | **0.99** | 0.00 | 0.00 | 0.11 |
+| Click feedback (hits / attempts) | **20/20** | 20/20 | 20/20 | 7/20 |
+| Click latency P95 (ms) ↓ | **95** | 78 | 63 | — |
+| Still image SSIM ↑ | **0.9944** | 0.9960 | 0.9958 | 0.9691 |
+| Receive rate (Mbps) | **21.12** | 33.87 | 44.21 | 3.10 |
+
+<details>
+<summary>More metrics · Median click latency, image quality and CPU · FPS after recovery</summary>
+
+| Metric | OpenRemote | UU Remote | Moonlight | RustDesk |
+|:---|---:|---:|---:|---:|
+| Click latency P50 (ms) ↓ | **46** | 45 | 53 | — |
+| Still image PSNR-Y (dB) ↑ | **46.58** | 48.02 | 47.85 | 33.47 |
+| Mac viewer CPU (%) | **4.12** | 3.17 | 3.08 | 3.30 |
+| Windows host CPU (%) | **4.21** | 3.93 | 2.12 | 0.67 |
+| FPS after recovery ↑ | **57.95** | 56.85 | 59.45 | 29.50 |
+
+</details>
+
+</details>
+
+<details>
+<summary>Test methodology</summary>
+
+- **Setup** — The same motion sequence, click targets and static test chart were used throughout. Heavy loss and limited bandwidth use an OpenRemote 0.5.1 candidate. Normal and light loss use OpenRemote 0.5.0. The other products use earlier runs under the corresponding conditions.
+- **Settings** — Moonlight connected to Sunshine. RustDesk used its balanced preset and delivered about 30 FPS on the normal network. Each product retained its own bitrate settings. Read the receive rate alongside frame rate and quality.
+- **Smoothness** — FPS counts distinct frames displayed on the viewer. Gaps over 100 ms include the edges of the 20-second sample. Time in long gaps sums their full durations. Recovery FPS is the average for the 20 seconds after the impairment ends.
+- **Responsiveness** — Up to 20 clicks per run were matched to visible changes. P50 is the median and P95 reflects slower responses. Unmatched clicks count as 750 ms when scoring latency. Percentiles at that cutoff are omitted. A missing visual response can still mean the host received the input.
+- **Still image quality** — SSIM and luma PSNR compare a single aligned chart after motion stops. These scores describe that still image only.
+- **Resources** — The receive rate is the average for the viewer process during motion. CPU figures are the measured processes’ share of total CPU capacity on each computer.
+
+</details>
+
+<!-- /openremote-performance -->
+
 ## Installation
 
 ### Windows
@@ -95,7 +234,7 @@ Keep the app and system helper on the same version; if you see a mismatch warnin
 
 1. Open the DMG and drag OpenRemote into **Applications**.
 2. The app is not notarized by Apple, so macOS may block it on first launch. Open **System Settings → Privacy & Security** and click **Open Anyway**.
-3. To let other devices control this Mac, follow the in-app guide to enable **Screen Recording** and **Accessibility**; on macOS 13+, you can also enable **Unattended LAN access** under **LAN Pairing**.
+3. To let other devices control this Mac, follow the in-app guide to enable **Screen Recording** and **Accessibility**. On macOS 13+, OpenRemote automatically requests system authorization for **Unattended LAN access** after the first successful pairing or when you upgrade with existing pairings. If you cancel, choose **Authorize** under **LAN Pairing** to try again.
 
 You can also install with Homebrew:
 
